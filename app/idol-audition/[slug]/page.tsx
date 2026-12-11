@@ -143,6 +143,8 @@ export default async function AuditionDetailPage({ params }: PageProps) {
 
       <p className="mt-3 text-xs leading-5 text-slate-500">PR：本ページには広告が含まれます。</p>
 
+      {showDisplayAd ? <AdSenseSlot key={audition.slug} /> : null}
+
       <article className="mt-7 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
         <div className="min-w-0">
           {audition.imageUrl ? (
@@ -293,8 +295,6 @@ export default async function AuditionDetailPage({ params }: PageProps) {
           <p className="mt-3 text-center text-[11px] leading-5 text-slate-500">検索・応募は無料です</p>
         </aside>
       </article>
-
-      {showDisplayAd ? <AdSenseSlot key={audition.slug} /> : null}
 
       {audienceLinks.length > 0 ? (
         <nav className="mt-10 border-y border-slate-200 py-6" aria-label="年齢・生活条件が近い募集">
