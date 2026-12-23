@@ -42,7 +42,7 @@ export type Audition = {
   updatedAt?: string;
 };
 
-export const auditions: Audition[] = [
+const legacyAuditions: Audition[] = [
   {
     slug: "hiraeth-tokyo-new-member",
     title: "HIRAETH.Tokyo 新体制メンバーオーディション",
@@ -128,3 +128,8 @@ export const auditions: Audition[] = [
     ]
   },
   ];
+
+// Withdrawn seed listings must not reappear through static fallbacks.
+export const auditions: Audition[] = legacyAuditions.filter(
+  (audition) => audition.slug !== "hiraeth-tokyo-new-member"
+);
