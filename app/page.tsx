@@ -3,9 +3,8 @@ import Link from "next/link";
 import { AuditionCard } from "@/components/AuditionCard";
 import { FeaturedHiraeth } from "@/components/FeaturedHiraeth";
 import { PriorityAuditionLinks } from "@/components/PriorityAuditionLinks";
-import { auditions } from "@/lib/auditions";
+import { getAllAuditions } from "@/lib/auditionData";
 import { siteConfig } from "@/lib/site";
-import { fetchApprovedAuditions } from "@/lib/submissions";
 
 export const metadata: Metadata = {
   title: "アイドルオーディションナビ｜未経験OK・東京・費用なしのアイドル募集情報",
@@ -146,10 +145,7 @@ const faq = [
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const approvedAuditions = await fetchApprovedAuditions();
-  const approvedSlugs = new Set(approvedAuditions.map((audition) => audition.slug));
-  const staticAuditions = auditions.filter((audition) => !approvedSlugs.has(audition.slug));
-  const allAuditions = [...approvedAuditions, ...staticAuditions];
+  const allAuditions = await getAllAuditions();
   const heroAudition = allAuditions.find((audition) => audition.imageUrl) ?? allAuditions[0];
   const previewAuditions = allAuditions
     .filter((audition) => audition.slug !== "hiraeth-tokyo-new-member")
